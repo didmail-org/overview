@@ -41,8 +41,10 @@ protected-resource metadata, but ARC 2.0.0-beta.74 negotiates up to MCP
 
 Passkey accounts are available and already used for ARC login (6 of 9 local users),
 but the chain schema exposes no AccountGuard or on-chain inbox, so a passkey
-strengthens ARC authorization only and mail keys stay Ed25519; a `quarantined`
-inbox state is planned at the application layer. Payment and delivery confirmation
+strengthens ARC authorization only and mail keys stay Ed25519. The four-state
+inbound model (accepted/quarantined/rejected/expired) is implemented as an
+application-level inbox filter with no schema change; see
+[inbound screening](https://github.com/didmail-org/client/blob/main/docs/inbound-screening.md). Payment and delivery confirmation
 are node-attested: the Flutter
 client validates the retained signed bytes, signatures and chain identity but does
 not verify Merkle inclusion against an authenticated checkpoint, so the trust
