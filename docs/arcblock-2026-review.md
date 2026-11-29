@@ -44,7 +44,9 @@ checked on 2026-11-29 against this workspace's implementation.
 
 - Runtime: local ARC `2.0.0-beta.77` (2026-11-07, upgraded 2026-11-29) serving the `didmail-server`
   blocklet; the packaged binary disables the embedded payment service.
-- Server SDK: `@ocap/client` 1.19.15, `@ocap/message` 1.30.24 (CBOR), `@arcblock/did` 1.19.12.
+- Server SDK: `@ocap/client`, `@ocap/util`, `@ocap/wallet`, `@ocap/asset`, `@arcblock/did` and
+  `@arcblock/did-util` at 1.30.24 (aligned with the extension on 2026-11-29);
+  `@ocap/message` 1.30.24 behind the local CBOR alias.
 - Chain: `beta.abtnetwork.io`; transactions are submitted as
   `sendTx(tx: base64(canonical CBOR))`; sender gas eligibility is enforced by the
   node (`SENDER_GAS_STAKE_REQUIRED`, one self-staked native token).
