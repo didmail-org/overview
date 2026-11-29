@@ -53,10 +53,22 @@ checked on 2026-11-29 against this workspace's implementation.
   The client still ships `ocap.pb.dart` (931 KB, 26,206 lines).
 - Identity: Ed25519 DIDs, device-key archives, ARC passkey only as a web login
   method; no P-256 passkey account, no AccountGuard, no four-state inbox.
-- Storage: instance AFS plus SQLite/D1-era tables; no Ledger/State/Index split.
+- Storage: the local node is AFS-native (instance AFS, `auth.db`, and the beta.77
+  `space-self-data.db`). Ledger/State/Index are **chain-side** databases owned by
+  the chain node; a local ARC node consumes them over RPC and is not expected to
+  run them. The local storage boundary is therefore not a three-DB gap.
 - Payment confirmation: server policy `arcblock-committed` or
   `arcblock-dolt-ledger/1`; the client verifies `getTx` + `getChainInfo`, not a
   Merkle path or checkpoint.
+
+## Storage boundary
+
+The Ledger/State/Index split described in the November articles is a **chain**
+capability: the chain node runs `@ocap/statedb-sqlite` and serves
+`getLatestCheckpoint`, `getLedgerEntry` and `getMerkleProof`. The local ARC node
+is a blocklet host and keeps AFS-backed instance storage; not running a ledger is
+correct, not a gap. Client work therefore targets proof verification and SDK
+adapters, never a local ledger replay or index rebuild.
 
 ## What already matches
 
@@ -74,9 +86,9 @@ checked on 2026-11-29 against this workspace's implementation.
 
 | # | Direction (article) | Our implementation | Severity |
 | --- | --- | --- | --- |
-| 1 | Verifiable ledger core, Merkle proofs, signed checkpoints (11-16/17) | We trust the server's `getTx`/`getChainInfo`; no proof verification, no local isomorphic ledger | High for the security story |
-| 2 | Ledger/State/Index three-DB SQLite (11-15) | AFS + app tables; no ledger replay, no index rebuild contract | Medium; owned by the ARC upgrade |
-| 3 | Instant settle, no blockHeight, HotStuff-Lite (11-18) | Code and docs still speak in `getChainInfo`/height terms | Medium; mostly upstream |
+| 1 | Verifiable ledger core, Merkle proofs, signed checkpoints (11-16/17) | We trust the server's `getTx`/`getChainInfo`; no Merkle path or checkpoint verification (the chain owns the ledger, the client only lacks proofs) | High for the security story |
+| 2 | Ledger/State/Index three-DB SQLite (11-15) | Chain-side by design; a local node does not host a ledger. Our gap was consuming the new evidence: confirmation now uses `getLedgerEntry` under `arcblock-statedb-sqlite/1` | Addressed on the app side; no local DB split needed |
+| 3 | Instant settle, no blockHeight, HotStuff-Lite (11-18) | Confirmation now accepts `blockHeight: 0` via the statedb policy; some docs still mention height-based profiles | Mostly closed; docs to finish |
 | 4 | Deterministic CBOR everywhere (11-21) | Payments + stake are CBOR, but 931 KB of protobuf remains and `TransactionCodec` still carries protobuf paths | Medium; client size and dual codec risk |
 | 5 | Passkey-native P-256 accounts, AccountGuard, four-state inbox (11-19) | Ed25519 only; passkey is a login method, not an account guard; inbound mail has no quarantine state machine | High for account safety |
 | 6 | DID evolution: rotation, DID Document, SD-JWT, bitmap status, agent delegation (11-11) | Static DID + device keys; no rotation commitment, no delegation model | High for agent features |
@@ -100,8 +112,9 @@ P0 — make the security story true for what we already ship:
 
 P1 — align with the pending ARC/chain generation:
 
-4. Track the ARC upgrade that ships ledger-core and the three-DB layout; our
-   provider's storage and confirmation code must move with it.
+4. Track the chain/SDK release that exposes Merkle proofs and the statedb
+   evidence surface. A local node keeps AFS storage and does not run the chain's
+   Ledger/State/Index databases; only the confirmation and SDK adapters move.
 5. Adopt `@ocap/ledger-core` proof verification in the client (Merkle path +
    checkpoint) for payments, then for mail delivery evidence.
 6. Add passkey-native account guard and a four-state inbound inbox model to the
