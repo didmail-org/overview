@@ -15,7 +15,7 @@ per-run test counts or local-machine diaries.
 | Contact/namecard recovery | Internal preparations/jobs and client verification modules | Capability and production dispatch are not advertised/enabled; follow [internal reference](https://github.com/didmail-org/server/blob/main/docs/contact-recovery.md) |
 | Backups | Client encrypted archives, coordinated AFS backup and historical source import | Restore matching state, identity, historical keys and objects under the relevant operator procedure |
 | Native/browser distribution | Platform source and isolated acceptance/packaging tools | Signing, store installation and actual device/browser coverage; source presence is not a release |
-| Mobile clients | Flutter iOS/Android source sharing the tested mail, identity, device-key and payment modules; React Native tree retained as parity reference | No iOS/Android artifact has been built from the Flutter tree, identifiers are placeholders and the iOS target is below the pinned SDK minimum. This is a new product line with no installed React Native base, so no data import path is planned. React Native remains the only shipped mobile build until the [migration plan](https://github.com/didmail-org/client/blob/main/docs/mobile-migration.md) completes |
+| Mobile clients | Flutter iOS/Android source sharing the tested mail, identity, device-key and payment modules, building debug artifacts under `com.didmail.client`; React Native tree retained as parity reference | Only unsigned debug builds and a first-run launch are verified; no release signing, physical-device, inbox/sync or store acceptance exists. This is a new product line with no installed React Native base, so no data import path is planned. React Native remains the only shipped mobile build until the [migration plan](https://github.com/didmail-org/client/blob/main/docs/mobile-migration.md) completes |
 
 ## Persistent boundaries
 
@@ -25,9 +25,10 @@ objects and chain do not share one transaction: unknown outcomes need original
 ID/evidence reconciliation. Historical D1/R2 data is a one-time recovery source.
 
 The Flutter client is the mobile product line, but the iOS/Android migration from
-React Native is incomplete. It ships as a separate application (`com.didmail.client`)
-with its own database; there is no installed React Native base to migrate, so no
-local-data import path is planned.
+React Native is incomplete: it builds and launches, yet no signed or device-verified
+release exists. It ships as a separate application (`com.didmail.client`) with its
+own database; there is no installed React Native base to migrate, so no local-data
+import path is planned.
 
 Clients currently rescan/merge internal sequences rather than guarantee a durable
 cross-refresh incremental watermark. Key registries are not transparency logs;
