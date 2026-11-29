@@ -78,11 +78,12 @@ migration, so it is staged rather than mixed into the payment work.
 curl -s -H 'Host: didmail-server.localhost:64867' \
   http://127.0.0.1:64867/.well-known/service/api/did/login-config
 
-# Passkey key type in the installed crypto SDK (from the client repo)
-cd /Users/shenxiuqiang/workspace/didmail/client
+# Passkey key type in the installed crypto SDK (from the server repo)
+cd /Users/shenxiuqiang/workspace/didmail/server
 node -e "console.log(require('@ocap/mcrypto').types.KeyType)"
 
-# Chain schema capability (bundled with @ocap/client 1.19.15, from the chain-tools workspace)
+# Chain schema capability (bundled with @ocap/client 1.19.15)
+cd /Users/shenxiuqiang/workspace/didmail/.local-private/chain-tools
 python3 -c "import json;s=json.load(open('node_modules/@ocap/client/lib/schema/graphql.json'));n=[t['name'] for t in s['types']];print({k:[x for x in n if k.lower() in x.lower()] for k in ('Guard','Inbox','Passkey')})"
 
 # Passkey enrollment on the local ARC instance
