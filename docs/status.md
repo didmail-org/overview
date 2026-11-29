@@ -35,7 +35,7 @@ cross-refresh incremental watermark. Key registries are not transparency logs;
 a mnemonic alone does not restore random historical device encryption keys.
 Private HTTPS access does not imply an air-gapped deployment, SMTP or cross-node
 member federation. The node exposes a stateless MCP surface with OAuth
-protected-resource metadata, but ARC 2.0.0-beta.74 negotiates up to MCP
+protected-resource metadata, but ARC 2.0.0-beta.77 negotiates up to MCP
 2025-11-25, so 2026-07-28 must not be claimed; see
 [the node MCP conformance record](https://github.com/didmail-org/server/blob/main/docs/node-mcp-surface.md).
 
