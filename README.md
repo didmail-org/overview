@@ -18,7 +18,7 @@ Cloudflare Workers business backend.
 | [server](https://github.com/didmail-org/server) | Native ARC protocol HTTP, signing, AFS storage, jobs and administration |
 | [extension](https://github.com/didmail-org/extension) | Browser client and localized product help |
 | [mobile](https://github.com/didmail-org/mobile) | React Native client with a complete verified SDK snapshot |
-| [desktop](https://github.com/didmail-org/desktop) | Flutter client and cross-language compatibility |
+| [client](https://github.com/didmail-org/client) | Flutter client for desktop, iOS and Android; cross-language compatibility |
 | [website](https://github.com/didmail-org/didmail-org.github.io) | Buildless public website |
 | [.github](https://github.com/didmail-org/.github) | Organization profile |
 

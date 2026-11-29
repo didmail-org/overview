@@ -10,7 +10,7 @@ Status: current implementation overview. Audience: contributors and integrators.
 | Server | Authorization, encrypted storage, delivery orchestration and admin UI | [server](https://github.com/didmail-org/server/tree/main/blocklet/providers/didmail-http/source) |
 | Browser extension | Local mailbox, signing, encryption, backup and browser integration | [extension](https://github.com/didmail-org/extension/tree/main/src) |
 | React Native | Native mobile UI, encrypted persistence and platform integrations | [mobile](https://github.com/didmail-org/mobile/tree/main/src) |
-| Flutter | Independent Dart protocol implementation and cross-platform UI | [desktop](https://github.com/didmail-org/desktop/tree/main/lib) |
+| Flutter | Independent Dart protocol implementation and cross-platform UI | [client](https://github.com/didmail-org/client/tree/main/lib) |
 
 Components are independent Git repositories with separate dependencies and lockfiles. React Native has its own hoisted workspace and an immutable complete SDK snapshot. The extension and server pin Git revisions of the canonical SDK. Flutter implements the protocol independently and checks shared vectors. See [repository migration](repository-migration.md) for the former paths.
 

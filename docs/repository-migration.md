@@ -8,7 +8,7 @@ The previous private `didmail-org/didmail` monorepo was the source of the migrat
 | `server` | [server](https://github.com/didmail-org/server) |
 | `apps/extension` | [extension](https://github.com/didmail-org/extension) |
 | `apps/mobile` | [mobile](https://github.com/didmail-org/mobile) |
-| `apps/flutter` | [desktop](https://github.com/didmail-org/desktop) |
+| `apps/flutter` | [client](https://github.com/didmail-org/client), formerly `desktop` |
 
 The mobile protocol is still an immutable complete snapshot, not a second SDK
 authority. Active repositories have independent histories and lockfiles. Do not
