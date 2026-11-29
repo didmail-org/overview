@@ -34,7 +34,11 @@ Clients currently rescan/merge internal sequences rather than guarantee a durabl
 cross-refresh incremental watermark. Key registries are not transparency logs;
 a mnemonic alone does not restore random historical device encryption keys.
 Private HTTPS access does not imply an air-gapped deployment, SMTP or cross-node
-member federation. [Delivery](delivery.md) owns outcome and admission semantics.
+member federation. Payment and delivery confirmation are node-attested: the Flutter
+client validates the retained signed bytes, signatures and chain identity but does
+not verify Merkle inclusion against an authenticated checkpoint, so the trust
+boundary is the configured node and primary RPC. [Delivery](delivery.md) owns
+outcome and admission semantics.
 
 ## Evidence and release decisions
 
