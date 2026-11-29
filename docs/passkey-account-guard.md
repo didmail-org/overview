@@ -70,3 +70,22 @@ migration, so it is staged rather than mixed into the payment work.
    client view; do not reuse `rejected`, because rejected mail is evidence only.
 3. Re-check the chain schema for guard/inbox types on the next ARC upgrade; if they
    appear, revisit on-chain enforcement instead of the application-layer model.
+
+## Reproduce
+
+```sh
+# ARC login methods
+curl -s -H 'Host: didmail-server.localhost:64867' \
+  http://127.0.0.1:64867/.well-known/service/api/did/login-config
+
+# Passkey key type in the installed crypto SDK (from the client repo)
+cd /Users/shenxiuqiang/workspace/didmail/client
+node -e "console.log(require('@ocap/mcrypto').types.KeyType)"
+
+# Chain schema capability (bundled with @ocap/client 1.19.15, from the chain-tools workspace)
+python3 -c "import json;s=json.load(open('node_modules/@ocap/client/lib/schema/graphql.json'));n=[t['name'] for t in s['types']];print({k:[x for x in n if k.lower() in x.lower()] for k in ('Guard','Inbox','Passkey')})"
+
+# Passkey enrollment on the local ARC instance
+sqlite3 /Users/shenxiuqiang/workspace/didmail/server/.arc/didmail-server/.afs-data/auth.db \
+  "select count(*) from cs_users where passkeyCount>0"
+```
