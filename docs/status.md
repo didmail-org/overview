@@ -48,7 +48,9 @@ application-level inbox filter with no schema change; see
 are node-attested: the Flutter
 client validates the retained signed bytes, signatures and chain identity but does
 not verify Merkle inclusion against an authenticated checkpoint, so the trust
-boundary is the configured node and primary RPC. [Delivery](delivery.md) owns
+boundary is the configured node and primary RPC. Transaction submission is
+canonical CBOR on every path; the protobuf model remains only as a read-only
+decoder for historical originals. [Delivery](delivery.md) owns
 outcome and admission semantics.
 
 ## Evidence and release decisions
