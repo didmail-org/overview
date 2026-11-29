@@ -37,7 +37,13 @@ Private HTTPS access does not imply an air-gapped deployment, SMTP or cross-node
 member federation. The node exposes a stateless MCP surface with OAuth
 protected-resource metadata, but ARC 2.0.0-beta.74 negotiates up to MCP
 2025-11-25, so 2026-07-28 must not be claimed; see
-[the node MCP conformance record](https://github.com/didmail-org/server/blob/main/docs/node-mcp-surface.md). Payment and delivery confirmation are node-attested: the Flutter
+[the node MCP conformance record](https://github.com/didmail-org/server/blob/main/docs/node-mcp-surface.md).
+
+Passkey accounts are available and already used for ARC login (6 of 9 local users),
+but the chain schema exposes no AccountGuard or on-chain inbox, so a passkey
+strengthens ARC authorization only and mail keys stay Ed25519; a `quarantined`
+inbox state is planned at the application layer. Payment and delivery confirmation
+are node-attested: the Flutter
 client validates the retained signed bytes, signatures and chain identity but does
 not verify Merkle inclusion against an authenticated checkpoint, so the trust
 boundary is the configured node and primary RPC. [Delivery](delivery.md) owns
