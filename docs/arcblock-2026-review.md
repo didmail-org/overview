@@ -116,6 +116,15 @@ P2 — product differentiation once the base is current:
 9. Move contract-like rules (mail policy, namecard terms) toward declarative DSL
    where the chain expresses them natively.
 
+## P1-6 status (2026-11-29)
+
+Passkeys are available (`KeyType.PASSKEY`, ARC login-config, 6 of 9 local users)
+and already back the ARC approval step of mailbox association. `AccountGuard` and
+an on-chain inbox are **not** in the chain schema shipped with `@ocap/client`
+1.19.15, so both stay documented as unavailable; the mail product can adopt the
+four-state inbox only as an application-level model. Details and reproducible
+checks: [passkey, AccountGuard and inbound inbox](passkey-account-guard.md).
+
 ## Boundaries
 
 - The retirement notice covers Blocklet Server 1.x hosted services, not the local
