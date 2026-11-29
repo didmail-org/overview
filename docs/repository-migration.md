@@ -7,10 +7,10 @@ The previous private `didmail-org/didmail` monorepo was the source of the migrat
 | `packages/protocol`, `docs/protocol` | [protocol](https://github.com/didmail-org/protocol) |
 | `server` | [server](https://github.com/didmail-org/server) |
 | `apps/extension` | [extension](https://github.com/didmail-org/extension) |
-| `apps/mobile` | [mobile](https://github.com/didmail-org/mobile) |
+| `apps/mobile` | removed 2026-11-29; fixtures and reference tooling moved to `client/tool` |
 | `apps/flutter` | [client](https://github.com/didmail-org/client), formerly `desktop` |
 
-The mobile protocol is still an immutable complete snapshot, not a second SDK
+The React Native repository was removed on 2026-11-29; the Flutter tooling links the canonical protocol build instead of a snapshot
 authority. Active repositories have independent histories and lockfiles. Do not
 recreate a monorepo for normal development or copy package dependencies together.
 Historical local recovery sources are private; the workspace guide records their

@@ -12,7 +12,6 @@ or combined dependency workspace.
 | Wire artifacts, signing/encryption or SDK | [Protocol README](https://github.com/didmail-org/protocol/blob/main/README.md) |
 | Node HTTP, storage, jobs or native UI | [Server development](https://github.com/didmail-org/server/blob/main/docs/local-arc-development.md) |
 | Browser extension | [Extension README](https://github.com/didmail-org/extension/blob/main/README.md) |
-| Legacy React Native iOS/Android | [Mobile README](https://github.com/didmail-org/mobile/blob/main/README.md) |
 | Flutter/native client (desktop, iOS, Android) | [Client README](https://github.com/didmail-org/client/blob/main/README.md) |
 | Public site text/translations | [Website README](https://github.com/didmail-org/didmail-org.github.io/blob/main/README.md) |
 
