@@ -15,6 +15,7 @@ per-run test counts or local-machine diaries.
 | Contact/namecard recovery | Internal preparations/jobs and client verification modules | Capability and production dispatch are not advertised/enabled; follow [internal reference](https://github.com/didmail-org/server/blob/main/docs/contact-recovery.md) |
 | Backups | Client encrypted archives, coordinated AFS backup and historical source import | Restore matching state, identity, historical keys and objects under the relevant operator procedure |
 | Native/browser distribution | Platform source and isolated acceptance/packaging tools | Signing, store installation and actual device/browser coverage; source presence is not a release |
+| Mobile clients | Flutter iOS/Android source sharing the tested mail, identity, device-key and payment modules; React Native tree retained as migration source | No iOS/Android artifact has been built from the Flutter tree; identifiers are placeholders, the iOS target is below the pinned SDK minimum and no React Native data import path exists. React Native remains the only shipped mobile build until the [migration plan](https://github.com/didmail-org/client/blob/main/docs/mobile-migration.md) completes |
 
 ## Persistent boundaries
 
@@ -22,6 +23,10 @@ DMP/2 ordinary/chain-VC mail is retired; retained schemas/vectors are compatibil
 inputs. The current Server has one native ARC runtime. Policy, business metadata,
 objects and chain do not share one transaction: unknown outcomes need original
 ID/evidence reconciliation. Historical D1/R2 data is a one-time recovery source.
+
+The Flutter client is the mobile product line, but the iOS/Android migration from
+React Native is incomplete: a Flutter install is a separate application with its
+own database, and neither package identity nor local data carries over yet.
 
 Clients currently rescan/merge internal sequences rather than guarantee a durable
 cross-refresh incremental watermark. Key registries are not transparency logs;
